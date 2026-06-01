@@ -1,0 +1,26 @@
+alertmanager:
+  enabled: true
+  config:
+    global:
+      resolve_timeout: 5m
+    route:
+      group_by: ['alertname', 'namespace', 'pod']
+      group_wait: 10s
+      group_interval: 30s
+      repeat_interval: 5m
+      receiver: 'ai-self-healer-webhook'
+    receivers:
+      - name: 'ai-self-healer-webhook'
+        webhook_configs:
+          - url: 'REPLACE_WITH_API_GATEWAY_WEBHOOK_URL'
+            send_resolved: true
+
+grafana:
+  enabled: true
+  adminPassword: 'admin12345'
+
+prometheus:
+  prometheusSpec:
+    serviceMonitorSelectorNilUsesHelmValues: false
+    podMonitorSelectorNilUsesHelmValues: false
+    ruleSelectorNilUsesHelmValues: false

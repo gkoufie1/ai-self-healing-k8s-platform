@@ -1,0 +1,8 @@
+project_name = "ai-self-healing-platform"
+environment  = "dev"
+aws_region   = "us-east-1"
+
+slack_webhook_url = "https://hooks.slack.com/services/YOUR/SLACK/WEBHOOK"
+openai_api_key    = "YOUR_OPENAI_API_KEY"
+
+enable_remediation = false

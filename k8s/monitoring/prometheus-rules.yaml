@@ -1,0 +1,28 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: ai-self-healing-platform-rules
+  namespace: monitoring
+  labels:
+    release: monitoring
+spec:
+  groups:
+    - name: ai-self-healing.rules
+      rules:
+        - alert: HighPodRestarts
+          expr: increase(kube_pod_container_status_restarts_total{namespace="demo"}[5m]) > 2
+          for: 1m
+          labels:
+            severity: critical
+          annotations:
+            summary: "Pod is restarting frequently"
+            description: "Pod {{ $labels.pod }} in namespace {{ $labels.namespace }} has restarted more than 2 times in 5 minutes."
+
+        - alert: KubernetesPodCrashLooping
+          expr: kube_pod_container_status_waiting_reason{namespace="demo", reason="CrashLoopBackOff"} > 0
+          for: 1m
+          labels:
+            severity: critical
+          annotations:
+            summary: "Pod is in CrashLoopBackOff"
+            description: "Pod {{ $labels.pod }} in namespace {{ $labels.namespace }} is crash looping."

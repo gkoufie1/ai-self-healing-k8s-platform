@@ -1,0 +1,32 @@
+{
+  "receiver": "ai-self-healer-webhook",
+  "status": "firing",
+  "alerts": [
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "KubernetesPodCrashLooping",
+        "namespace": "demo",
+        "pod": "broken-api-abc123",
+        "deployment": "broken-api",
+        "severity": "critical"
+      },
+      "annotations": {
+        "summary": "Pod is in CrashLoopBackOff",
+        "description": "Pod broken-api-abc123 in namespace demo is crash looping."
+      },
+      "startsAt": "2026-01-01T00:00:00Z"
+    }
+  ],
+  "groupLabels": {
+    "alertname": "KubernetesPodCrashLooping"
+  },
+  "commonLabels": {
+    "alertname": "KubernetesPodCrashLooping",
+    "namespace": "demo",
+    "severity": "critical"
+  },
+  "commonAnnotations": {
+    "summary": "Pod is in CrashLoopBackOff"
+  }
+}

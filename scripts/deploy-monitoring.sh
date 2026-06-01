@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+kubectl create namespace monitoring --dry-run=client -o yaml | kubectl apply -f -
+helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
+helm repo update
+helm upgrade --install monitoring prometheus-community/kube-prometheus-stack \
+  --namespace monitoring \
+  --values k8s/monitoring/values-alertmanager.yaml
+kubectl apply -f k8s/monitoring/prometheus-rules.yaml
